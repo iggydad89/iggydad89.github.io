@@ -26,10 +26,37 @@
   // Portfolio filters
   var figures = Array.prototype.slice.call(document.querySelectorAll('.gallery figure'));
   var buttons = document.querySelectorAll('.filters button');
+  // Lay photos out in rows, left to right, so the first photos stay at the top
+  function layout() {
+    document.querySelectorAll('.gallery').forEach(function (g) {
+      var figs = figures.filter(function (f) { return g.contains(f); });
+      var n = window.innerWidth <= 860 ? 2 : 3;
+      var cols = [], heights = [];
+      for (var i = 0; i < n; i++) { var c = document.createElement('div'); c.className = 'col'; cols.push(c); heights.push(0); }
+      figs.forEach(function (f) {
+        if (f.classList.contains('hide')) { cols[0].appendChild(f); return; }
+        var img = f.querySelector('img');
+        var ratio = (+img.getAttribute('height')) / (+img.getAttribute('width')) || 1;
+        var k = heights.indexOf(Math.min.apply(null, heights));
+        cols[k].appendChild(f);
+        heights[k] += ratio;
+      });
+      g.innerHTML = '';
+      cols.forEach(function (c) { g.appendChild(c); });
+    });
+  }
+  var lastCols = null;
+  window.addEventListener('resize', function () {
+    var n = window.innerWidth <= 860 ? 2 : 3;
+    if (n !== lastCols) { lastCols = n; layout(); }
+  });
   function applyFilter(cat) {
     buttons.forEach(function (b) { b.classList.toggle('active', b.dataset.filter === cat); });
     figures.forEach(function (f) { f.classList.toggle('hide', cat !== 'all' && f.dataset.cat !== cat); });
+    layout();
   }
+  lastCols = window.innerWidth <= 860 ? 2 : 3;
+  layout();
   if (buttons.length) {
     buttons.forEach(function (b) {
       b.addEventListener('click', function () {
