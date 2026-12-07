@@ -61,7 +61,7 @@ p a:hover, .text-link:hover { border-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .hero-slides .slide { transition: none; transform: none; } }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.15) 55%, rgba(0,0,0,0) 100%), linear-gradient(0deg, rgba(14,15,14,1) 0%, rgba(14,15,14,0) 22%); }
 .hero-text { position: absolute; z-index: 2; left: 0; right: 0; bottom: 18vh; }
-.hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 7vw, 92px); line-height: 1.02; max-width: 11ch; }
+.hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 7vw, 92px); line-height: 1.02; max-width: 18ch; }
 .hero p { margin-top: 18px; font-size: 18px; color: #d6d2c8; max-width: 34ch; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
 .btn { display: inline-block; padding: 13px 26px; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; border: 1px solid var(--text); transition: all .2s; }
