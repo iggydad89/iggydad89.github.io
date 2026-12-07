@@ -19,6 +19,23 @@
     });
   }
 
+  // Homepage hero slideshow
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.hero-slides .slide'));
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.hero-dots button'));
+  if (slides.length > 1) {
+    var cur = 0, timer = null;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function go(i) {
+      slides[cur].classList.remove('active'); if (dots[cur]) dots[cur].classList.remove('active');
+      cur = (i + slides.length) % slides.length;
+      slides[cur].classList.add('active'); if (dots[cur]) dots[cur].classList.add('active');
+    }
+    function start() { if (!reduce) { clearInterval(timer); timer = setInterval(function () { go(cur + 1); }, 6500); } }
+    dots.forEach(function (d, i) { d.addEventListener('click', function () { go(i); start(); }); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) clearInterval(timer); else start(); });
+    start();
+  }
+
   // Footer year
   var yr = document.getElementById('yr');
   if (yr) yr.textContent = new Date().getFullYear();
