@@ -88,7 +88,7 @@
   var lb = document.getElementById('lightbox');
   if (!lb || !figures.length) return;
   var lbImg = lb.querySelector('img');
-  var lbCap = lb.querySelector('.lb-cap');
+  
   var current = 0;
   function visible() { return figures.filter(function (f) { return !f.classList.contains('hide'); }); }
   function show(i) {
@@ -97,7 +97,6 @@
     var f = list[current];
     lbImg.src = f.dataset.full;
     lbImg.alt = f.dataset.title;
-    lbCap.textContent = f.dataset.title;
   }
   function open(f) {
     show(visible().indexOf(f));
