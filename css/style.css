@@ -96,7 +96,7 @@ h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 
 .mosaic a:hover .cap { opacity: 1; }
 
 /* Category tiles */
-.cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .cat { position: relative; aspect-ratio: 4/5; overflow: hidden; }
 .cat img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
 .cat:hover img { transform: scale(1.04); }
@@ -176,8 +176,9 @@ h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 
   .feature-wide img { height: auto; min-height: 0; aspect-ratio: 3/2; }
   .feature-cap { bottom: 14px; }
   .feature-cap h2 { font-size: 28px; }
-  .cats { grid-template-columns: 1fr; }
-  .cat { aspect-ratio: 16/10; }
+  .cats { grid-template-columns: 1fr 1fr; }
+  .cat { aspect-ratio: 4/5; }
+  .cat span { font-size: 22px; left: 14px; bottom: 12px; }
   .split { grid-template-columns: 1fr; gap: 32px; }
   .split.reverse .split-media { order: 0; }
   .cards { grid-template-columns: 1fr; }
