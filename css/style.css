@@ -156,6 +156,10 @@ h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 
 .trip-body .text-link { margin-top: auto; align-self: flex-start; font-size: 14px; letter-spacing: .06em; }
 .trip-meta { font-size: 12px !important; letter-spacing: .2em; text-transform: uppercase; color: var(--accent) !important; }
 
+.contact-email { font-family: var(--serif); font-size: 30px; margin: 8px 0 4px; }
+.contact-email a { color: var(--text); border-bottom: 1px solid var(--accent); }
+.contact-email a:hover { color: var(--accent); }
+
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); padding: 48px 0; color: var(--muted); font-size: 14px; }
 .site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
