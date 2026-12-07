@@ -144,6 +144,18 @@ h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 
 .prose p { margin-bottom: 18px; color: #d3cfc5; max-width: 64ch; }
 .note { border-left: 2px solid var(--accent); padding: 4px 0 4px 18px; color: var(--muted); margin-top: 24px; max-width: 64ch; }
 
+/* Trip cards */
+.trips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 8px; }
+.trip { background: var(--bg-2); display: flex; flex-direction: column; }
+.trip-img { display: block; overflow: hidden; aspect-ratio: 3/2; }
+.trip-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.trip-img:hover img { transform: scale(1.04); }
+.trip-body { padding: 22px 22px 26px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.trip-body h3 { margin: 0; }
+.trip-body p { color: var(--muted); font-size: 15.5px; }
+.trip-body .text-link { margin-top: auto; align-self: flex-start; font-size: 14px; letter-spacing: .06em; }
+.trip-meta { font-size: 12px !important; letter-spacing: .2em; text-transform: uppercase; color: var(--accent) !important; }
+
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); padding: 48px 0; color: var(--muted); font-size: 14px; }
 .site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
@@ -184,6 +196,7 @@ h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 
   .split { grid-template-columns: 1fr; gap: 32px; }
   .split.reverse .split-media { order: 0; }
   .cards { grid-template-columns: 1fr; }
+  .trips { grid-template-columns: 1fr; }
   .page-top { padding: 120px 0 28px; }
   .lb-prev, .lb-next { top: auto; bottom: 8px; transform: none; }
   .lb-cap { bottom: 70px; font-size: 18px; }
