@@ -30,7 +30,7 @@
       cur = (i + slides.length) % slides.length;
       slides[cur].classList.add('active'); if (dots[cur]) dots[cur].classList.add('active');
     }
-    function start() { if (!reduce) { clearInterval(timer); timer = setInterval(function () { go(cur + 1); }, 6500); } }
+    function start() { if (!reduce) { clearInterval(timer); timer = setInterval(function () { go(cur + 1); }, 3000); } }
     dots.forEach(function (d, i) { d.addEventListener('click', function () { go(i); start(); }); });
     document.addEventListener('visibilitychange', function () { if (document.hidden) clearInterval(timer); else start(); });
     start();
