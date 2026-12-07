@@ -80,8 +80,8 @@
       });
     });
     var hash = location.hash.replace('#', '');
-    if (['wildlife', 'landscapes', 'macro', 'astro'].indexOf(hash) > -1) applyFilter(hash);
-    window.addEventListener('hashchange', function () { var h = location.hash.replace('#', ''); applyFilter(['wildlife', 'landscapes', 'macro', 'astro'].indexOf(h) > -1 ? h : 'all'); });
+    if (['wildlife', 'landscapes', 'macro', 'astro', 'travel'].indexOf(hash) > -1) applyFilter(hash);
+    window.addEventListener('hashchange', function () { var h = location.hash.replace('#', ''); applyFilter(['wildlife', 'landscapes', 'macro', 'astro', 'travel'].indexOf(h) > -1 ? h : 'all'); });
   }
 
   // Lightbox
