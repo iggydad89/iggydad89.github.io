@@ -43,36 +43,34 @@
   // Portfolio filters
   var figures = Array.prototype.slice.call(document.querySelectorAll('.gallery figure'));
   var buttons = document.querySelectorAll('.filters button');
-  // Lay photos out in rows, left to right, so the first photos stay at the top
+  // Justified rows: photos keep their shape and read strictly left to right in order
   function layout() {
     document.querySelectorAll('.gallery').forEach(function (g) {
-      var figs = figures.filter(function (f) { return g.contains(f); });
-      var n = window.innerWidth <= 860 ? 2 : 3;
-      var cols = [], heights = [];
-      for (var i = 0; i < n; i++) { var c = document.createElement('div'); c.className = 'col'; cols.push(c); heights.push(0); }
+      var W = g.clientWidth; if (!W) return;
+      var small = window.innerWidth <= 860;
+      var gap = small ? 6 : 10, target = small ? 170 : 340;
+      var figs = figures.filter(function (f) { return g.contains(f) && !f.classList.contains('hide'); });
+      var row = [], sum = 0;
+      function place(items, h) {
+        items.forEach(function (it) { it.f.style.width = (it.a * h) + 'px'; it.f.style.height = h + 'px'; });
+      }
       figs.forEach(function (f) {
-        if (f.classList.contains('hide')) { cols[0].appendChild(f); return; }
         var img = f.querySelector('img');
-        var ratio = (+img.getAttribute('height')) / (+img.getAttribute('width')) || 1;
-        var k = heights.indexOf(Math.min.apply(null, heights));
-        cols[k].appendChild(f);
-        heights[k] += ratio;
+        var a = (+img.getAttribute('width')) / (+img.getAttribute('height')) || 1.5;
+        row.push({ f: f, a: a }); sum += a;
+        var h = (W - gap * (row.length - 1)) / sum;
+        if (h <= target) { place(row, Math.floor(h * 100) / 100 - 0.01); row = []; sum = 0; }
       });
-      g.innerHTML = '';
-      cols.forEach(function (c) { g.appendChild(c); });
+      if (row.length) { var lh = (W - gap * (row.length - 1)) / sum; place(row, lh <= target * 1.5 ? Math.floor(lh * 100) / 100 - 0.01 : target); }
     });
   }
-  var lastCols = null;
-  window.addEventListener('resize', function () {
-    var n = window.innerWidth <= 860 ? 2 : 3;
-    if (n !== lastCols) { lastCols = n; layout(); }
-  });
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layout, 120); });
   function applyFilter(cat) {
     buttons.forEach(function (b) { b.classList.toggle('active', b.dataset.filter === cat); });
     figures.forEach(function (f) { f.classList.toggle('hide', cat !== 'all' && f.dataset.cat !== cat); });
     layout();
   }
-  lastCols = window.innerWidth <= 860 ? 2 : 3;
   layout();
   if (buttons.length) {
     buttons.forEach(function (b) {
