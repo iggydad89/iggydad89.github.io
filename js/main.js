@@ -42,6 +42,7 @@
 
   // Portfolio filters
   var figures = Array.prototype.slice.call(document.querySelectorAll('.gallery figure'));
+  figures.forEach(function (f, i) { f._i = i; });
   var buttons = document.querySelectorAll('.filters button');
   // Justified rows: photos keep their shape and read strictly left to right in order
   function layout() {
@@ -57,7 +58,7 @@
       figs.forEach(function (f) {
         var img = f.querySelector('img');
         var a = (+img.getAttribute('width')) / (+img.getAttribute('height')) || 1.5;
-        row.push({ f: f, a: a }); sum += a;
+        g.appendChild(f); row.push({ f: f, a: a }); sum += a;
         var h = (W - gap * (row.length - 1)) / sum;
         if (h <= target) { place(row, Math.floor(h * 100) / 100 - 0.01); row = []; sum = 0; }
       });
@@ -69,6 +70,9 @@
   function applyFilter(cat) {
     buttons.forEach(function (b) { b.classList.toggle('active', b.dataset.filter === cat); });
     figures.forEach(function (f) { f.classList.toggle('hide', cat !== 'all' && f.dataset.cat.split(' ').indexOf(cat) < 0); });
+    var key = 'ord' + cat.charAt(0).toUpperCase() + cat.slice(1);
+    function rank(f) { var o = f.dataset[key]; return (cat !== 'all' && o !== undefined) ? +o - 100000 : f._i; }
+    figures.sort(function (a, b) { return rank(a) - rank(b); });
     layout();
   }
   layout();
