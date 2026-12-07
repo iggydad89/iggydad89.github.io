@@ -68,7 +68,7 @@
   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layout, 120); });
   function applyFilter(cat) {
     buttons.forEach(function (b) { b.classList.toggle('active', b.dataset.filter === cat); });
-    figures.forEach(function (f) { f.classList.toggle('hide', cat !== 'all' && f.dataset.cat !== cat); });
+    figures.forEach(function (f) { f.classList.toggle('hide', cat !== 'all' && f.dataset.cat.split(' ').indexOf(cat) < 0); });
     layout();
   }
   layout();
@@ -81,6 +81,7 @@
     });
     var hash = location.hash.replace('#', '');
     if (['wildlife', 'landscapes', 'macro'].indexOf(hash) > -1) applyFilter(hash);
+    window.addEventListener('hashchange', function () { var h = location.hash.replace('#', ''); applyFilter(['wildlife', 'landscapes', 'macro'].indexOf(h) > -1 ? h : 'all'); });
   }
 
   // Lightbox
